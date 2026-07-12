@@ -1,12 +1,27 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue';
 import AppProfile from './components/AppProfile.vue';
+import { API_ROUTES } from './api.ts';
+import type { Profile } from './interfaces/profile.ts';
 
+
+const profile = ref<Profile>()
+
+async function fetchProfile() {
+  const data= await fetch(API_ROUTES.profile);
+  const res = (await data.json()) as Profile;
+  profile.value = res
+}
+
+onMounted(()=>{
+  fetchProfile()
+})
 </script>
 
 <template>
   <div class="app">
     <nav class="nav">
-      <AppProfile name = 'Антон'></AppProfile>
+      <AppProfile v-if='profile' :name = 'profile?.name'></AppProfile>
     </nav>
     <main>Контент</main>
 </div>
