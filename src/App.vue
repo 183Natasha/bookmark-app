@@ -1,8 +1,13 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AppProfile from './components/AppProfile.vue';
+
+</script>
 
 <template>
   <div class="app">
-    <nav class="nav">Меню</nav>
+    <nav class="nav">
+      <AppProfile name = 'Антон'></AppProfile>
+    </nav>
     <main>Контент</main>
 </div>
 
