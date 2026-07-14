@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted } from 'vue';
 import AppProfile from './components/AppProfile.vue';
 import { API_ROUTES } from './api.ts';
-import type { Profile } from './interfaces/profile.ts';
+import type { Profile } from './interfaces/profile.interface.ts';
+import { useProfileStore } from './stores/profile.store.ts';
 
 
-const profile = ref<Profile>()
+const store = useProfileStore();
 
 async function fetchProfile() {
   const data= await fetch(API_ROUTES.profile);
   const res = (await data.json()) as Profile;
-  profile.value = res
+  store.profile = res
 }
 
 onMounted(()=>{
@@ -21,7 +22,7 @@ onMounted(()=>{
 <template>
   <div class="app">
     <nav class="nav">
-      <AppProfile v-if='profile' :name = 'profile?.name'></AppProfile>
+      <AppProfile v-if='store.profile' :name = 'store?.profile.name'></AppProfile>
     </nav>
     <main>Контент</main>
 </div>
